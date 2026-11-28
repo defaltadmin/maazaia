@@ -7,6 +7,8 @@
   var isAr = root.lang === 'ar';
   var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   root.classList.add('has-js');
+  /* Placeholders for client data are hidden. ?drafts=1 shows them for review. */
+  if (/[?&]drafts=1(&|$)/.test(window.location.search)) root.classList.add('show-drafts');
 
   var T = isAr ? {
     sending: 'جارٍ الإرسال…',
@@ -23,6 +25,13 @@
       rate: 'عدد الرسائل كبير حاليًا. حاول مرة أخرى لاحقًا.',
       server: 'تعذّر إرسال الرسالة. حاول مرة أخرى بعد دقائق.',
       network: 'تعذّر إرسال الرسالة. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.'
+    },
+    sector: 'القطاع',
+    scope: {
+      'Manpower request': { labels: ['المهن', 'العدد', 'الموقع', 'تاريخ البدء'], hint: 'لطلب القوى العاملة، اذكر المهن المطلوبة والعدد والموقع وتاريخ البدء.' },
+      'Permanent recruitment brief': { labels: ['المسمى الوظيفي', 'عدد الوظائف', 'الموقع', 'تاريخ البدء'], hint: 'لطلب توظيف دائم، اذكر المسمى الوظيفي وعدد الوظائف والموقع وتاريخ البدء.' },
+      'Visa, iqama or payroll support': { labels: ['الخدمة المطلوبة', 'عدد العاملين', 'الموقع'], hint: 'لطلب دعم التأشيرات أو الإقامات أو الرواتب، اذكر الخدمة المطلوبة وعدد العاملين والموقع.' },
+      'Other enquiry': { labels: [], hint: 'اكتب استفسارك وسنرد عليك.' }
     }
   } : {
     sending: 'Sending…',
@@ -39,8 +48,18 @@
       rate: 'Too many messages right now. Try again later.',
       server: 'The message could not be sent. Try again in a few minutes.',
       network: 'The message could not be sent. Check your connection and try again.'
+    },
+    sector: 'Sector',
+    scope: {
+      'Manpower request': { labels: ['Trades', 'Headcount', 'Location', 'Start date'], hint: 'For a manpower request, include trades, headcount, location and start date.' },
+      'Permanent recruitment brief': { labels: ['Role', 'Number of hires', 'Location', 'Start date'], hint: 'For a permanent hire, include the role, number of hires, location and start date.' },
+      'Visa, iqama or payroll support': { labels: ['Support needed', 'Number of workers', 'Location'], hint: 'For visa, iqama or payroll support, say what you need, how many workers and where.' },
+      'Other enquiry': { labels: [], hint: 'Tell us what you need and we will reply.' }
     }
   };
+
+  /* Set by the contact-form module; the hero starter and the sector links use it. */
+  var contactApi = null;
 
   function safe(fn) {
     try { fn(); } catch (err) { if (window.console) console.error(err); }
@@ -129,14 +148,15 @@
     }
   });
 
-  /* ---- Scroll-reveal observer (staggered per sibling group, works across all pages) ---- */
+  /* ---- Scroll-reveal observer: section heads and whole blocks, no per-item stagger ---- */
   safe(function () {
     if (reducedMotion || !('IntersectionObserver' in window)) return;
     var groups = [
       '.section .head',
       '.cards .card',
-      '.sectors li',
-      '.process .step',
+      '.sectors',
+      '.process',
+      '.faq-wrap > div',
       '.contact-wrap > div',
       '.legal .toc',
       '.legal__body > h2',
@@ -144,13 +164,10 @@
     ];
     var seen = [];
     groups.forEach(function (selector) {
-      var nodes = [].slice.call(document.querySelectorAll(selector));
-      nodes.forEach(function (el, idx) {
+      [].forEach.call(document.querySelectorAll(selector), function (el) {
         if (seen.indexOf(el) > -1) return;
         seen.push(el);
         el.setAttribute('data-reveal', '');
-        var stagger = Math.min(idx % 6, 5) * 65;
-        if (stagger > 0) el.style.setProperty('--reveal-delay', stagger + 'ms');
       });
     });
     if (!seen.length) return;
@@ -237,6 +254,50 @@
     function stampNow() { if (stamp) stamp.value = String(Date.now()); }
     stampNow();
 
+    /* Placeholder and hint follow the chosen subject. */
+    var subjectEl = form.elements['subject'];
+    var messageEl = form.elements['message'];
+    var hintEl = form.querySelector('#h-message');
+    function scopeFor(subject) { return T.scope[subject] || T.scope['Other enquiry']; }
+    function applyScaffold() {
+      var sc = scopeFor(subjectEl.value);
+      messageEl.placeholder = sc.labels.map(function (l) { return l + ':'; }).join('\n');
+      if (hintEl) hintEl.textContent = sc.hint;
+    }
+    subjectEl.addEventListener('change', applyScaffold);
+    applyScaffold();
+
+    /* Lets the hero starter and the sector links fill in the request without overwriting typing. */
+    var lastAuto = '';
+    var sectorLine = '';
+    function touch(el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+    contactApi = {
+      prefill: function (opts) {
+        var subject = opts.subject || 'Manpower request';
+        if (subjectEl.value !== subject) { subjectEl.value = subject; touch(subjectEl); applyScaffold(); }
+        if (opts.sector) sectorLine = T.sector + ': ' + opts.sector;
+        var lines = [];
+        if (sectorLine) lines.push(sectorLine);
+        scopeFor(subject).labels.forEach(function (label, i) {
+          var v = opts.values && opts.values[i] ? String(opts.values[i]).trim() : '';
+          lines.push(label + ':' + (v ? ' ' + v : ''));
+        });
+        var block = lines.join('\n');
+        var cur = messageEl.value;
+        if (!cur.trim() || cur === lastAuto) { messageEl.value = block; lastAuto = block; }
+        else if (cur.indexOf(block) === -1) { messageEl.value = block + '\n\n' + cur; lastAuto = ''; }
+        touch(messageEl);
+      },
+      focusFirst: function () {
+        var order = ['name', 'email'];
+        for (var i = 0; i < order.length; i++) {
+          var el = form.elements[order[i]];
+          if (el && !el.value.trim()) { el.focus({ preventScroll: true }); return; }
+        }
+        messageEl.focus({ preventScroll: true });
+      }
+    };
+
     function show(text, state) {
       status.textContent = text || '';
       if (state) status.setAttribute('data-state', state); else status.removeAttribute('data-state');
@@ -308,6 +369,8 @@
         .then(function (res) {
           if (res.ok) {
             form.reset();
+            applyScaffold();
+            lastAuto = ''; sectorLine = '';
             [].forEach.call(form.querySelectorAll('.field'), function (w) { w.classList.remove('is-filled', 'is-focused'); });
             stampNow();
             show(T.ok, 'ok');
@@ -326,6 +389,33 @@
         })
         .catch(function () { show(T.errors.network, 'error'); })
         .then(function () { clearTimeout(timer); button.disabled = false; });
+    });
+  });
+
+  /* ---- Hero request starter: fills the contact form, then takes the visitor to it ---- */
+  safe(function () {
+    var starter = document.querySelector('[data-brief-form]');
+    if (!starter) return;
+    starter.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var target = document.getElementById('contact');
+      if (!contactApi || !target) { window.location.hash = '#contact'; return; }
+      var v = function (name) { return starter.elements[name] ? starter.elements[name].value : ''; };
+      contactApi.prefill({ subject: 'Manpower request', values: [v('trades'), v('headcount'), v('location'), v('start')] });
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      if (window.history && history.replaceState) history.replaceState(null, '', '#contact');
+      setTimeout(function () { contactApi.focusFirst(); }, reducedMotion ? 0 : 450);
+    });
+  });
+
+  /* ---- Sector rows start a request with the sector filled in ---- */
+  safe(function () {
+    [].forEach.call(document.querySelectorAll('[data-sector]'), function (a) {
+      a.addEventListener('click', function () {
+        if (!contactApi) return;
+        contactApi.prefill({ subject: 'Manpower request', sector: a.getAttribute('data-sector') });
+        setTimeout(function () { contactApi.focusFirst(); }, reducedMotion ? 0 : 450);
+      });
     });
   });
 })();

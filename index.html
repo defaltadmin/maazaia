@@ -36,6 +36,7 @@
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/plex-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jakarta-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/styles.css">
 <script type="application/ld+json">
 {
@@ -107,6 +108,7 @@
         <li><a class="nav__link" href="#services">Services</a></li>
         <li><a class="nav__link" href="#sectors">Sectors</a></li>
         <li><a class="nav__link" href="#how">How it works</a></li>
+        <li><a class="nav__link" href="#faq">FAQ</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -129,6 +131,7 @@
       <a href="#services" data-drawer-close>Services</a>
       <a href="#sectors" data-drawer-close>Sectors</a>
       <a href="#how" data-drawer-close>How it works</a>
+      <a href="#faq" data-drawer-close>FAQ</a>
       <a href="#contact" data-drawer-close>Contact</a>
     </nav>
   </div>
@@ -145,21 +148,43 @@
           <a class="btn btn--ondark btn--lg" href="#services">See services</a>
         </div>
         <ul class="trust">
-          <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Trades, technical and industrial</li>
-          <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Visa and iqama handled in-house</li>
-          <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Indicative rates with no obligation</li>
+          <li class="trust__item">Trades, technical and industrial</li>
+          <li class="trust__item">Visa and iqama handled in-house</li>
+          <li class="trust__item">Indicative rates with no obligation</li>
         </ul>
       </div>
       <aside class="brief" aria-labelledby="brief-title">
         <h2 class="brief__title" id="brief-title">A request starts with four details</h2>
-        <dl>
+        <dl class="brief__static">
           <div class="brief__row"><dt>Trades</dt><dd>For example electrical, HVAC, warehouse or hospitality.</dd></div>
           <div class="brief__row"><dt>Headcount</dt><dd>How many people you need.</dd></div>
           <div class="brief__row"><dt>Location</dt><dd>The site or city in Saudi Arabia.</dd></div>
           <div class="brief__row"><dt>Start date</dt><dd>When the crew needs to be on site.</dd></div>
         </dl>
+        <form class="brief__form" data-brief-form action="#contact" method="get">
+          <div class="bfield"><label for="b-trades">Trades</label><input id="b-trades" name="trades" type="text" autocomplete="off" maxlength="120" placeholder="Electrical, HVAC, warehouse"></div>
+          <div class="bfield"><label for="b-count">Headcount</label><input id="b-count" name="headcount" type="text" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="How many people"></div>
+          <div class="bfield"><label for="b-loc">Location</label><input id="b-loc" name="location" type="text" autocomplete="off" maxlength="120" placeholder="Site or city in Saudi Arabia"></div>
+          <div class="bfield"><label for="b-start">Start date</label><input id="b-start" name="start" type="text" autocomplete="off" maxlength="60" placeholder="When the crew starts"></div>
+          <button class="btn btn--accent" type="submit">Continue to request</button>
+        </form>
         <p class="brief__foot">We reply with availability and indicative rates.</p>
       </aside>
+    </div>
+  </section>
+
+  <section class="section band" id="credentials" aria-labelledby="cred-h" data-draft>
+    <div class="wrap cred">
+      <div>
+        <h2 id="cred-h">Company registration</h2>
+      </div>
+      <dl class="cred__list">
+        <div><dt>Legal entity</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span></dd></div>
+        <div><dt>Commercial registration</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span></dd></div>
+        <div><dt>Licence or authorisation</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span> <span class="cred__note">Issuing body and number</span></dd></div>
+        <div><dt>Registered office</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span></dd></div>
+        <div><dt>Coverage</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span> <span class="cred__note">Cities and regions served</span></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -214,17 +239,17 @@
     <div class="wrap">
       <div class="head">
         <h2 id="sectors-h">Sectors we supply</h2>
-        <p class="lead">Most of our work sits in these sectors. If yours is not listed, ask; the compliance path is usually similar.</p>
+        <p class="lead">Most of our work sits in these sectors. If yours is not listed, ask; the compliance path is usually similar. Choose one to start a request.</p>
       </div>
       <ul class="sectors">
-        <li>Construction &amp; fit-out</li>
-        <li>Facilities management</li>
-        <li>Hospitality</li>
-        <li>Industrial &amp; manufacturing</li>
-        <li>Warehousing &amp; logistics</li>
-        <li>Security services</li>
-        <li>Housekeeping &amp; cleaning</li>
-        <li>Technical maintenance</li>
+        <li><a href="#contact" data-sector="Construction &amp; fit-out">Construction &amp; fit-out</a></li>
+        <li><a href="#contact" data-sector="Facilities management">Facilities management</a></li>
+        <li><a href="#contact" data-sector="Hospitality">Hospitality</a></li>
+        <li><a href="#contact" data-sector="Industrial &amp; manufacturing">Industrial &amp; manufacturing</a></li>
+        <li><a href="#contact" data-sector="Warehousing &amp; logistics">Warehousing &amp; logistics</a></li>
+        <li><a href="#contact" data-sector="Security services">Security services</a></li>
+        <li><a href="#contact" data-sector="Housekeeping &amp; cleaning">Housekeeping &amp; cleaning</a></li>
+        <li><a href="#contact" data-sector="Technical maintenance">Technical maintenance</a></li>
       </ul>
     </div>
   </section>
@@ -234,27 +259,71 @@
       <div class="head">
         <h2 id="how-h">From request to crew on site</h2>
       </div>
-      <div class="process">
-        <div class="step">
+      <ol class="process">
+        <li class="step">
           <span class="step__n">Step 01</span>
           <h3>Send the scope</h3>
           <p>Trades, headcount, location and start date. A short message is enough to begin.</p>
-        </div>
-        <div class="step">
+        </li>
+        <li class="step">
           <span class="step__n">Step 02</span>
           <h3>Get a costed proposal</h3>
           <p>Availability and indicative rates for your scope.</p>
-        </div>
-        <div class="step">
+          <p class="step__meta" data-draft>Typical reply time: <span class="draft-mark">CLIENT TO SUPPLY</span></p>
+        </li>
+        <li class="step">
           <span class="step__n">Step 03</span>
           <h3>We handle mobilisation</h3>
           <p>Visas, permits, transport and accommodation are managed by our team.</p>
-        </div>
-        <div class="step">
+        </li>
+        <li class="step">
           <span class="step__n">Step 04</span>
           <h3>Supervision and payroll</h3>
           <p>Crews report to our supervisors. Payroll runs on a fixed monthly cycle.</p>
-        </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
+      <div>
+        <h2 id="faq-h">Questions before you send a request</h2>
+        <p class="lead">Short answers to what employers usually ask first.</p>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary>What do you need to start a request?</summary>
+          <div class="faq__a"><p>Trades, headcount, location and start date. A short message is enough, and we reply with availability and indicative rates.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Can I take one service rather than all four?</summary>
+          <div class="faq__a"><p>Yes. Take one service or all four. Most engagements start with manpower supply and add compliance support once the first crew mobilises.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Who handles visas, iqama and payroll for the crew?</summary>
+          <div class="faq__a"><p>Our team. Maazaia processes the visas, permits and iqamas, and payroll runs on a fixed monthly cycle.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Is there any obligation when I ask for rates?</summary>
+          <div class="faq__a"><p>No. The rates we send are indicative and come with no obligation.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>My sector is not listed. Can you still help?</summary>
+          <div class="faq__a"><p>Ask us. If your sector is not listed, the compliance path is usually similar.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Do you accept CVs or job applications here?</summary>
+          <div class="faq__a"><p>No. This site is for employers only. Please do not send CVs or job applications through the contact form.</p></div>
+        </details>
+        <details class="faq__item" data-draft>
+          <summary>How quickly will you reply?</summary>
+          <div class="faq__a"><p><span class="draft-mark">CLIENT TO SUPPLY</span></p></div>
+        </details>
+        <details class="faq__item" data-draft>
+          <summary>Which cities do you cover?</summary>
+          <div class="faq__a"><p><span class="draft-mark">CLIENT TO SUPPLY</span></p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -264,6 +333,7 @@
       <div>
         <h2 id="contact-h">Contact us</h2>
         <p class="lead">Tell us the trades, headcount, location and start date. We will reply with availability and rates.</p>
+        <p class="contact-note">For employer enquiries only. Please do not send CVs or job applications.</p>
       </div>
       <div>
         <form class="contact-form" action="/api/contact" method="post" data-contact-form data-turnstile-sitekey="">
@@ -301,6 +371,7 @@
           <div data-turnstile></div>
           <button class="btn btn--accent" type="submit">Send message</button>
           <p class="form-status" role="status" data-form-status></p>
+          <p class="form-note">We use your details to reply to this enquiry. <a href="/privacy">Privacy policy</a></p>
         </form>
       </div>
     </div>
@@ -316,6 +387,7 @@
           <span>Maazaia</span>
         </a>
         <p>Manpower and recruitment for employers across Saudi Arabia. Contract labour, permanent hires, and the compliance work behind both.</p>
+        <p class="foot__entity" data-draft><span class="draft-mark">CLIENT TO SUPPLY</span> Legal entity name, commercial registration number and registered office.</p>
       </div>
       <div>
         <h2 class="foot__h">Services</h2>
@@ -330,6 +402,7 @@
         <h2 class="foot__h">Contact</h2>
         <ul class="foot__list">
           <li><a href="#contact">Contact form</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="/ar/" lang="ar" hreflang="ar">العربية</a></li>
         </ul>
       </div>

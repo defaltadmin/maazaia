@@ -36,6 +36,7 @@
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/styles.css">
 <script type="application/ld+json">
 {
@@ -107,6 +108,7 @@
         <li><a class="nav__link" href="#services">الخدمات</a></li>
         <li><a class="nav__link" href="#sectors">القطاعات</a></li>
         <li><a class="nav__link" href="#how">كيف نعمل</a></li>
+        <li><a class="nav__link" href="#faq">الأسئلة الشائعة</a></li>
         <li><a class="nav__link" href="#contact">تواصل معنا</a></li>
       </ul>
     </nav>
@@ -129,6 +131,7 @@
       <a href="#services" data-drawer-close>الخدمات</a>
       <a href="#sectors" data-drawer-close>القطاعات</a>
       <a href="#how" data-drawer-close>كيف نعمل</a>
+      <a href="#faq" data-drawer-close>الأسئلة الشائعة</a>
       <a href="#contact" data-drawer-close>تواصل معنا</a>
     </nav>
   </div>
@@ -145,21 +148,43 @@
           <a class="btn btn--ondark btn--lg" href="#services">استعرض الخدمات</a>
         </div>
         <ul class="trust">
-          <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>مهن حرفية وفنية وصناعية</li>
-          <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>التأشيرات والإقامات تُنجز داخليًا</li>
-          <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>أسعار استرشادية دون التزام</li>
+          <li class="trust__item">مهن حرفية وفنية وصناعية</li>
+          <li class="trust__item">التأشيرات والإقامات تُنجز داخليًا</li>
+          <li class="trust__item">أسعار استرشادية دون التزام</li>
         </ul>
       </div>
       <aside class="brief" aria-labelledby="brief-title">
         <h2 class="brief__title" id="brief-title">يبدأ الطلب بأربع معلومات</h2>
-        <dl>
+        <dl class="brief__static">
           <div class="brief__row"><dt>المهن</dt><dd>مثل الكهرباء والتكييف والمستودعات والضيافة.</dd></div>
           <div class="brief__row"><dt>العدد</dt><dd>عدد العاملين الذين تحتاجهم.</dd></div>
           <div class="brief__row"><dt>الموقع</dt><dd>الموقع أو المدينة داخل المملكة.</dd></div>
           <div class="brief__row"><dt>تاريخ البدء</dt><dd>موعد مباشرة الفريق في الموقع.</dd></div>
         </dl>
+        <form class="brief__form" data-brief-form action="#contact" method="get">
+          <div class="bfield"><label for="b-trades">المهن</label><input id="b-trades" name="trades" type="text" autocomplete="off" maxlength="120" placeholder="كهرباء، تكييف، مستودعات"></div>
+          <div class="bfield"><label for="b-count">العدد</label><input id="b-count" name="headcount" type="text" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="عدد العاملين"></div>
+          <div class="bfield"><label for="b-loc">الموقع</label><input id="b-loc" name="location" type="text" autocomplete="off" maxlength="120" placeholder="الموقع أو المدينة داخل المملكة"></div>
+          <div class="bfield"><label for="b-start">تاريخ البدء</label><input id="b-start" name="start" type="text" autocomplete="off" maxlength="60" placeholder="موعد مباشرة الفريق"></div>
+          <button class="btn btn--accent" type="submit">متابعة الطلب</button>
+        </form>
         <p class="brief__foot">نرد عليك بالتوفر والأسعار الاسترشادية.</p>
       </aside>
+    </div>
+  </section>
+
+  <section class="section band" id="credentials" aria-labelledby="cred-h" data-draft>
+    <div class="wrap cred">
+      <div>
+        <h2 id="cred-h">بيانات التسجيل</h2>
+      </div>
+      <dl class="cred__list">
+        <div><dt>الاسم القانوني للمنشأة</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span></dd></div>
+        <div><dt>السجل التجاري</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span></dd></div>
+        <div><dt>الترخيص أو التصريح</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span> <span class="cred__note">الجهة المصدرة والرقم</span></dd></div>
+        <div><dt>العنوان المسجل</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span></dd></div>
+        <div><dt>نطاق التغطية</dt><dd><span class="draft-mark">CLIENT TO SUPPLY</span> <span class="cred__note">المدن والمناطق التي نخدمها</span></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -214,17 +239,17 @@
     <div class="wrap">
       <div class="head">
         <h2 id="sectors-h">القطاعات التي نخدمها</h2>
-        <p class="lead">تتركز معظم أعمالنا في هذه القطاعات. وإن لم يكن قطاعك ضمنها فتواصل معنا؛ فالمسار النظامي غالبًا متقارب.</p>
+        <p class="lead">تتركز معظم أعمالنا في هذه القطاعات. وإن لم يكن قطاعك ضمنها فتواصل معنا؛ فالمسار النظامي غالبًا متقارب. اختر قطاعًا لبدء طلبك.</p>
       </div>
       <ul class="sectors">
-        <li>المقاولات والتشطيبات</li>
-        <li>إدارة المرافق</li>
-        <li>الضيافة</li>
-        <li>الصناعة والتصنيع</li>
-        <li>التخزين واللوجستيات</li>
-        <li>الخدمات الأمنية</li>
-        <li>النظافة والخدمات المساندة</li>
-        <li>الصيانة الفنية</li>
+        <li><a href="#contact" data-sector="المقاولات والتشطيبات">المقاولات والتشطيبات</a></li>
+        <li><a href="#contact" data-sector="إدارة المرافق">إدارة المرافق</a></li>
+        <li><a href="#contact" data-sector="الضيافة">الضيافة</a></li>
+        <li><a href="#contact" data-sector="الصناعة والتصنيع">الصناعة والتصنيع</a></li>
+        <li><a href="#contact" data-sector="التخزين واللوجستيات">التخزين واللوجستيات</a></li>
+        <li><a href="#contact" data-sector="الخدمات الأمنية">الخدمات الأمنية</a></li>
+        <li><a href="#contact" data-sector="النظافة والخدمات المساندة">النظافة والخدمات المساندة</a></li>
+        <li><a href="#contact" data-sector="الصيانة الفنية">الصيانة الفنية</a></li>
       </ul>
     </div>
   </section>
@@ -234,27 +259,71 @@
       <div class="head">
         <h2 id="how-h">من الطلب إلى مباشرة الفريق في الموقع</h2>
       </div>
-      <div class="process">
-        <div class="step">
+      <ol class="process">
+        <li class="step">
           <span class="step__n">الخطوة 01</span>
           <h3>أرسل نطاق العمل</h3>
           <p>المهن والعدد والموقع وتاريخ البدء. رسالة موجزة تكفي للانطلاق.</p>
-        </div>
-        <div class="step">
+        </li>
+        <li class="step">
           <span class="step__n">الخطوة 02</span>
           <h3>استلم عرضًا مسعّرًا</h3>
           <p>التوفر والأسعار الاسترشادية لنطاق عملك.</p>
-        </div>
-        <div class="step">
+          <p class="step__meta" data-draft>مدة الرد المعتادة: <span class="draft-mark">CLIENT TO SUPPLY</span></p>
+        </li>
+        <li class="step">
           <span class="step__n">الخطوة 03</span>
           <h3>نتولى التجهيز والمباشرة</h3>
           <p>التأشيرات والتصاريح والنقل والسكن يديرها فريقنا بالكامل.</p>
-        </div>
-        <div class="step">
+        </li>
+        <li class="step">
           <span class="step__n">الخطوة 04</span>
           <h3>الإشراف والرواتب</h3>
           <p>تعمل الفرق بإشراف مشرفينا، وتُصرف الرواتب وفق دورة شهرية منتظمة.</p>
-        </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
+      <div>
+        <h2 id="faq-h">أسئلة قبل إرسال طلبك</h2>
+        <p class="lead">إجابات موجزة عن أكثر ما يسأل عنه أصحاب العمل أولًا.</p>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary>ما الذي تحتاجونه لبدء الطلب؟</summary>
+          <div class="faq__a"><p>المهن المطلوبة والعدد والموقع وتاريخ البدء. تكفي رسالة موجزة، وسنرد عليك بالتوفر والأسعار الاسترشادية.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>هل يمكنني طلب خدمة واحدة فقط؟</summary>
+          <div class="faq__a"><p>نعم. اختر خدمة واحدة أو الخدمات الأربع. تبدأ معظم التعاقدات بتوفير القوى العاملة، ثم يُضاف دعم الامتثال النظامي فور مباشرة أول فريق في الموقع.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>من يتولى التأشيرات والإقامات والرواتب للفريق؟</summary>
+          <div class="faq__a"><p>فريقنا. تتولى مازايا إجراءات التأشيرات والتصاريح والإقامات، وتُصرف الرواتب وفق دورة شهرية ثابتة.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>هل يترتب عليّ التزام عند طلب الأسعار؟</summary>
+          <div class="faq__a"><p>لا. الأسعار التي نرسلها استرشادية ولا يترتب عليها أي التزام.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>قطاعي غير مدرج. هل يمكنكم المساعدة؟</summary>
+          <div class="faq__a"><p>تواصل معنا. إن لم يكن قطاعك مدرجًا فالمسار النظامي غالبًا متقارب.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>هل تستقبلون السير الذاتية أو طلبات التوظيف عبر الموقع؟</summary>
+          <div class="faq__a"><p>لا. هذا الموقع مخصص لأصحاب العمل فقط. يرجى عدم إرسال السير الذاتية أو طلبات التوظيف عبر نموذج التواصل.</p></div>
+        </details>
+        <details class="faq__item" data-draft>
+          <summary>ما مدة الرد على الطلب؟</summary>
+          <div class="faq__a"><p><span class="draft-mark">CLIENT TO SUPPLY</span></p></div>
+        </details>
+        <details class="faq__item" data-draft>
+          <summary>ما المدن التي تغطونها؟</summary>
+          <div class="faq__a"><p><span class="draft-mark">CLIENT TO SUPPLY</span></p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -264,6 +333,7 @@
       <div>
         <h2 id="contact-h">تواصل معنا</h2>
         <p class="lead">أخبرنا بالمهن المطلوبة والعدد والموقع وتاريخ البدء، وسنرد عليك بالتوفر والأسعار.</p>
+        <p class="contact-note">للاستفسارات من أصحاب العمل فقط. يرجى عدم إرسال السير الذاتية أو طلبات التوظيف.</p>
       </div>
       <div>
         <form class="contact-form" action="/api/contact" method="post" data-contact-form data-turnstile-sitekey="">
@@ -301,6 +371,7 @@
           <div data-turnstile></div>
           <button class="btn btn--accent" type="submit">إرسال الرسالة</button>
           <p class="form-status" role="status" data-form-status></p>
+          <p class="form-note">نستخدم بياناتك للرد على هذا الاستفسار. <a href="/ar/privacy">سياسة الخصوصية</a></p>
         </form>
       </div>
     </div>
@@ -316,6 +387,7 @@
           <span>مازايا</span>
         </a>
         <p>خدمات القوى العاملة والتوظيف لأصحاب العمل في المملكة العربية السعودية. عمالة تعاقدية، وتوظيف دائم، وأعمال الامتثال النظامي خلف كليهما.</p>
+        <p class="foot__entity" data-draft><span class="draft-mark">CLIENT TO SUPPLY</span> الاسم القانوني للمنشأة ورقم السجل التجاري والعنوان المسجل.</p>
       </div>
       <div>
         <h2 class="foot__h">الخدمات</h2>
@@ -330,6 +402,7 @@
         <h2 class="foot__h">تواصل</h2>
         <ul class="foot__list">
           <li><a href="#contact">نموذج التواصل</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
           <li><a href="/" lang="en" hreflang="en">English</a></li>
         </ul>
       </div>
