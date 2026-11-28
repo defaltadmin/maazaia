@@ -1,0 +1,4 @@
+Contact: https://maazaia.com/#contact
+Expires: 2027-11-28T00:00:00.000Z
+Preferred-Languages: en, ar
+Canonical: https://maazaia.com/.well-known/security.txt

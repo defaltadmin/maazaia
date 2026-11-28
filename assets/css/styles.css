@@ -567,6 +567,15 @@ html:not(.has-js) .brief__form { display: none; }
 .faq__a { padding-block: 0 1.15rem; padding-inline-end: 2.5rem; color: var(--ink-soft); font-size: 0.98rem; }
 .faq__a p { margin: 0; }
 .faq__item[open] .faq__a { animation: mz-status-in 240ms var(--ease-out) both; }
+/* Smooth open and close where the browser supports animating <details>; others open instantly. */
+@supports selector(::details-content) {
+  .faq__item { interpolate-size: allow-keywords; }
+  .faq__item::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+  .faq__item[open]::details-content { block-size: auto; }
+}
 
 /* ---------- Contact (glass-elevated sheet + crisp field focus states) ---------- */
 .contact-wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2.25rem, 1.6rem + 3.2vw, 4.75rem); align-items: start; }
@@ -825,6 +834,7 @@ html.has-js [data-reveal="in"] {
     transition-duration: 0.001ms !important;
     transition-delay: 0ms !important;
   }
+  .faq__item::details-content { transition: none !important; }
   html.has-js [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
